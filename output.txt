@@ -1,0 +1,8 @@
+English: Hello, how are you doing today? Deep learning is powerful.
+Telugu: హలో, మీరు ఈ రోజు ఎలా ఉన్నారు? లోతైన అభ్యాసం శక్తివంతమైనది.
+------------------------------
+Kannada: ನೀವು ಏನು ಮಾಡುತ್ತಿದ್ದೀರಿ? ಇದು ಒಳ್ಳೆಯ ದಿನ.
+English: what are you doing It's a good day.
+------------------------------
+Telugu: ఈరోజు వాతావరణం చాలా బాగుంది.
+Kannada: ಇಂದು ಹವಾಮಾನ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.

@@ -1,0 +1,64 @@
+from deep_translator import GoogleTranslator
+
+def translate_multilingual(text: str, source_lang: str, target_lang: str) -> str:
+    """
+    Translates text between English, Telugu, and Kannada using a pre-trained
+    Deep Learning NMT model (via GoogleTranslator backend).
+
+    Args:
+        text (str): The text to translate.
+        source_lang (str): The source language code (e.g., 'en', 'te', 'kn').
+        target_lang (str): The target language code (e.g., 'en', 'te', 'kn').
+
+    Returns:
+        str: The translated text.
+    """
+    
+    # Language codes: English (en), Telugu (te), Kannada (kn)
+    supported_codes = ['en', 'te', 'kn']
+    
+    if source_lang not in supported_codes or target_lang not in supported_codes:
+        return f"Error: Unsupported language code. Please use one of {supported_codes}."
+
+    try:
+        # The GoogleTranslator class uses a Neural Machine Translation (NMT) model
+        # which is a form of deep learning (often a Transformer architecture).
+        translator = GoogleTranslator(source=source_lang, target=target_lang)
+        
+        # Perform the translation
+        translated_text = translator.translate(text)
+        
+        return translated_text
+
+    except Exception as e:
+        return f"An error occurred during translation: {e}"
+
+# --- Example Usage ---
+
+# 1. English to Telugu
+text_en = "Hello, how are you doing today? Deep learning is powerful."
+translation_te = translate_multilingual(text_en, source_lang='en', target_lang='te')
+print(f"English: {text_en}")
+print(f"Telugu: {translation_te}")
+print("-" * 30)
+
+# 2. Kannada to English
+text_kn = "ನೀವು ಏನು ಮಾಡುತ್ತಿದ್ದೀರಿ? ಇದು ಒಳ್ಳೆಯ ದಿನ."
+translation_en = translate_multilingual(text_kn, source_lang='kn', target_lang='en')
+print(f"Kannada: {text_kn}")
+print(f"English: {translation_en}")
+print("-" * 30)
+
+# 3. Telugu to Kannada
+text_te = "ఈరోజు వాతావరణం చాలా బాగుంది."
+translation_kn = translate_multilingual(text_te, source_lang='te', target_lang='kn')
+print(f"Telugu: {text_te}")
+print(f"Kannada: {translation_kn}")
+print("-" * 30)
+
+# 4. English to Kannada (using 'auto' for source detection)
+text_en_2 = "The capital of Karnataka is Bangalore."
+translator_auto = GoogleTranslator(source='auto', target='kn')
+translation_kn_2 = translator_auto.translate(text_en_2)
+print(f"English (Auto Detect): {text_en_2}")
+print(f"Kannada: {translation_kn_2}")
